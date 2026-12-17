@@ -1,8 +1,7 @@
 fastapi
 uvicorn
-openai
+google-genai
 python-dotenv
 pydantic
 sqlalchemy
 sqlglot
-sqlite3

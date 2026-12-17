@@ -1,4 +1,25 @@
+# secrets
 .env
+.env.*
+!.env.example
+
+# python
 venv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# sqlite side files (the db itself is kept)
+*.db-journal
+*.db-wal
+*.db-shm
+
+# editors / os
+.idea/
+.vscode/
+.DS_Store
 
 UI/package-lock.json

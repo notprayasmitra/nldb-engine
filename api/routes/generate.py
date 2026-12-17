@@ -14,6 +14,18 @@ from execution.sql_rewriter import enforce_update_invariants
 router = APIRouter()
 
 
+def _call_llm(fn, *args):
+    """Turn LLM failures into a proper HTTP error.
+
+    An unhandled exception becomes a bare 500 with no CORS headers, which the
+    browser reports as a network error and hides the real cause.
+    """
+    try:
+        return fn(*args)
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"LLM error: {str(e)[:300]}")
+
+
 class GenerateRequest(BaseModel):
     question: str
     mode: str
@@ -37,10 +49,10 @@ def generate(req: GenerateRequest):
 
   
     if req.mode == "read":
-        sql = ReadAgent().generate_sql(req.question, schema)
+        sql = _call_llm(ReadAgent().generate_sql, req.question, schema)
 
     elif req.mode == "write":
-        out = WriteAgent().generate_sql(req.question, schema)
+        out = _call_llm(WriteAgent().generate_sql, req.question, schema)
 
         if out["type"] == "error":
             raise HTTPException(status_code=400, detail=out["message"])
