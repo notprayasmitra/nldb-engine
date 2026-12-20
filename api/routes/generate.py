@@ -2,6 +2,8 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 import sqlite3
 
+from db.config import get_db_path
+
 from agents.read_agent import ReadAgent
 from agents.write_agent import WriteAgent
 
@@ -81,7 +83,7 @@ def generate(req: GenerateRequest):
 
  
     if req.mode == "read":
-        rows = execute_select("db/example.db", sql)
+        rows = execute_select(get_db_path(), sql)
         return {
             "sql": sql,
             "rows": rows
@@ -90,7 +92,7 @@ def generate(req: GenerateRequest):
   
     response = {"sql": sql}
 
-    conn = sqlite3.connect("db/example.db")
+    conn = sqlite3.connect(get_db_path())
     
     sql_upper = sql.upper().strip()
     is_insert=sql_upper.startswith("INSERT")

@@ -1,0 +1,7 @@
+.venv
+.env
+.env.*
+UI/node_modules
+UI/dist
+__pycache__
+.git

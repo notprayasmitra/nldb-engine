@@ -2,6 +2,8 @@ from fastapi import APIRouter,HTTPException
 from pydantic import BaseModel
 import sqlite3
 
+from db.config import get_db_path
+
 
 from hitl.write_set import compute_write_set
 from audit.audit import write_audit_log
@@ -20,7 +22,7 @@ class ExecuteRequest(BaseModel):
 
 
 def execute(req:ExecuteRequest):
-    conn=sqlite3.connect("db/example.db")
+    conn=sqlite3.connect(get_db_path())
 
     cursor=conn.cursor()
 

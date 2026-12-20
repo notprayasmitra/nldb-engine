@@ -312,3 +312,16 @@ This enables:
 * More deterministic behavior
 
 * Improved scalability under repeated query patterns
+
+
+## Deploying to Vercel
+
+The repo deploys as a single Vercel project: the React UI (`UI/`) is built as static files and the FastAPI app runs as a Python function at `/api/*` (`api/index.py`).
+
+1. Import the repo in Vercel (no framework preset or root directory changes needed; `vercel.json` handles it).
+2. Set the environment variable `GEMINI_API_KEY` (optionally `GEMINI_MODEL`).
+3. Deploy.
+
+`db/example.db` is bundled with the function. Vercel's filesystem is read-only except `/tmp`, so the DB is copied to `/tmp` on first request. Writes work, but they are per-instance and reset on cold starts, so the deployed demo always trends back to the seed data. For persistent data, point the app at a hosted database.
+
+Optional env vars: `DB_PATH` (override DB location), `CORS_ORIGINS` (comma-separated extra origins; not needed when the UI and API share a domain).
